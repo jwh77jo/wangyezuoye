@@ -1,0 +1,1038 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>计应2533 第六组网页设计期末作业</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: "Microsoft YaHei", sans-serif; 
+            line-height: 1.6; 
+            background-color: #f8f8f8;
+        }
+        
+        /* 导航栏样式 */
+        .nav { 
+            background-color: #d4af37; 
+            padding: 15px; 
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav a { 
+            color: #fff; 
+            text-decoration: none; 
+            margin: 0 8px; 
+            font-size: 16px; 
+            display: inline-block; 
+            padding: 8px 15px;
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+        @media (min-width: 768px) {
+            .nav a { margin: 0 15px; font-size: 18px; }
+        }
+        .nav a:hover { 
+            background-color: rgba(255,255,255,0.2); 
+            transform: translateY(-2px);
+        }
+        
+        /* 轮播图样式 */
+        .banner-box { 
+            width: 100%; 
+            max-width: 1200px; 
+            height: 250px; 
+            margin: 0 auto 30px; 
+            position: relative; 
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        @media (min-width: 768px) {
+            .banner-box { height: 400px; }
+        }
+        .banner-slide { 
+            display: flex; 
+            width: 300%; 
+            height: 100%; 
+            transition: transform 0.5s ease; 
+        }
+        .banner-item { 
+            width: 33.333%; 
+            height: 100%; 
+            background-size: cover; 
+            background-position: center; 
+            position: relative;
+        }
+        .banner-item1 { background-image: url("图片/微信图片_20251222131027_5_18.jpg"); }
+        .banner-item2 { background-image: url("图片/微信图片_20251225212045_39_24.jpg"); }
+        .banner-item3 { background-image: url("图片/20230306234734338.jpg"); }
+        
+        .banner-text { 
+            position: absolute; 
+            top: 50%; 
+            left: 50%; 
+            transform: translate(-50%, -50%); 
+            color: #fff; 
+            font-size: 24px; 
+            font-weight: bold; 
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            text-align: center;
+            width: 100%;
+            padding: 0 20px;
+        }
+        @media (min-width: 768px) {
+            .banner-text { font-size: 40px; }
+        }
+        
+        /* 页面通用样式 */
+        .page { 
+            display: none; 
+            width: 90%; 
+            max-width: 1200px; 
+            margin: 0 auto 50px; 
+            padding: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page.active { display: block; }
+        .page h2 { 
+            color: #d4af37; 
+            text-align: center; 
+            margin-bottom: 30px; 
+            font-size: 22px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+        @media (min-width: 768px) {
+            .page h2 { font-size: 28px; }
+        }
+        
+        footer { 
+            background-color: #333; 
+            color: #fff; 
+            text-align: center; 
+            padding: 20px; 
+            margin-top: 50px; 
+            font-size: 14px;
+        }
+        footer p {
+            margin: 5px 0;
+        }
+        
+        /* 首页样式 */
+        .index-content { 
+            text-align: center;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        .index-content p { 
+            font-size: 16px; 
+            color: #555; 
+            margin-bottom: 20px; 
+            line-height: 1.8;
+            text-align: left;
+            text-indent: 2em;
+        }
+        @media (min-width: 768px) {
+            .index-content p { font-size: 18px; }
+        }
+        .welcome-text {
+            color: #d4af37;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        /* 景点页样式 */
+        .scenic-item { 
+            margin: 30px 0; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        @media (min-width: 768px) {
+            .scenic-item { 
+                flex-direction: row; 
+                gap: 20px;
+                align-items: center;
+            }
+        }
+        .scenic-item img { 
+            width: 100%; 
+            height: 200px; 
+            object-fit: cover; 
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        .scenic-item img:hover {
+            transform: scale(1.03);
+        }
+        @media (min-width: 768px) {
+            .scenic-item img { 
+                width: 300px; 
+                height: 200px; 
+                flex-shrink: 0;
+            }
+        }
+        .scenic-item h3 { 
+            color: #333; 
+            margin-bottom: 10px; 
+            font-size: 20px;
+            color: #d4af37;
+        }
+        .scenic-item p { 
+            color: #666; 
+            font-size: 15px; 
+            line-height: 1.8;
+        }
+        
+        /* 美食页样式 */
+        .food-list { 
+            display: grid; 
+            grid-template-columns: 1fr; 
+            gap: 25px;
+        }
+        @media (min-width: 576px) {
+            .food-list { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (min-width: 768px) {
+            .food-list { grid-template-columns: repeat(3, 1fr); }
+        }
+        .food-item { 
+            text-align: center;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .food-item:hover {
+            transform: translateY(-5px);
+        }
+        .food-item img { 
+            width: 100%; 
+            height: 200px; 
+            object-fit: cover; 
+            border-radius: 8px; 
+            margin-bottom: 15px;
+        }
+        .food-item h3 { 
+            color: #333; 
+            margin-bottom: 10px; 
+            font-size: 18px;
+            color: #d4af37;
+        }
+        .food-item p { 
+            color: #666; 
+            font-size: 14px; 
+            line-height: 1.7;
+        }
+        
+        /* 文化页样式 */
+        .culture-item { 
+            margin: 25px 0; 
+            padding: 25px; 
+            background-color: white; 
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        .culture-item h3 { 
+            color: #d4af37; 
+            margin-bottom: 15px; 
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+        }
+        .culture-item h3:before {
+            content: "•";
+            color: #d4af37;
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        .culture-item p { 
+            color: #666; 
+            line-height: 1.8; 
+            font-size: 15px;
+        }
+        
+        /* 住宿页样式 */
+        .hotel-item { 
+            border: 1px solid #eee; 
+            padding: 20px; 
+            margin: 20px 0; 
+            border-radius: 10px;
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; 
+            background-color: white;
+            transition: all 0.3s ease;
+        }
+        .hotel-item:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-color: #d4af37;
+        }
+        @media (min-width: 768px) {
+            .hotel-item { 
+                flex-direction: row; 
+                gap: 20px; 
+                align-items: center; 
+            }
+        }
+        .hotel-item img { 
+            width: 100%; 
+            height: 200px; 
+            object-fit: cover; 
+            border-radius: 8px; 
+        }
+        @media (min-width: 768px) {
+            .hotel-item img { 
+                width: 250px; 
+                height: 180px;
+                flex-shrink: 0;
+            }
+        }
+        .hotel-info { flex: 1; }
+        .hotel-info h3 { 
+            color: #333; 
+            margin-bottom: 10px; 
+            font-size: 20px;
+            color: #d4af37;
+        }
+        .hotel-info p { 
+            color: #666; 
+            margin: 8px 0; 
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .hotel-info p i {
+            margin-right: 8px;
+            color: #d4af37;
+        }
+        .price { 
+            color: #e63946; 
+            font-weight: bold;
+            font-size: 20px;
+            margin-top: 10px;
+        }
+        
+        /* 意见反馈页样式 */
+        .feedback-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: "Microsoft YaHei", sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .rating-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        .rating-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .rating-option:hover {
+            background-color: #f9f9f9;
+            border-color: #d4af37;
+        }
+        
+        .rating-option input[type="radio"] {
+            margin-right: 5px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 8px 15px;
+            background-color: #f9f9f9;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .checkbox-option:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .submit-btn {
+            background-color: #d4af37;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 30px auto 0;
+            font-weight: bold;
+            min-width: 200px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #c19b2e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .form-notice {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        /* 轮播指示器 */
+        .banner-indicators {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .indicator.active {
+            background-color: #fff;
+            transform: scale(1.2);
+        }
+        
+        /* 返回顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #d4af37;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 99;
+            box-shadow: 0 2px 10px rgba(212,175,55,0.3);
+        }
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            background-color: #c19b2e;
+            transform: translateY(-3px);
+        }
+        
+        /* 成功消息样式 */
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            text-align: center;
+            border: 1px solid #c3e6cb;
+            display: none;
+        }
+        
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="nav">
+        <a onclick="showPage('home')">首页</a>
+        <a onclick="showPage('scenic')">景点介绍</a>
+        <a onclick="showPage('food')">美食推荐</a>
+        <a onclick="showPage('culture')">文化历史</a>
+        <a onclick="showPage('hotel')">住宿信息</a>
+        <a onclick="showPage('feedback')">意见反馈</a>
+    </div>
+
+    <!-- 轮播图 -->
+    <div class="banner-box">
+        <div class="banner-slide" id="bannerSlide">
+            <div class="banner-item banner-item1">
+                <div class="banner-text">千年古都 牡丹花城</div>
+            </div>
+            <div class="banner-item banner-item2">
+                <div class="banner-text">文化圣地 历史名城</div>
+            </div>
+            <div class="banner-item banner-item3">
+                <div class="banner-text">山水洛阳 美景如画</div>
+            </div>
+        </div>
+        <div class="banner-indicators" id="bannerIndicators">
+            <div class="indicator active" onclick="changeSlide(0)"></div>
+            <div class="indicator" onclick="changeSlide(1)"></div>
+            <div class="indicator" onclick="changeSlide(2)"></div>
+        </div>
+    </div>
+
+    <!-- 首页 -->
+    <div id="home" class="page active">
+        <h2>欢迎来到洛阳旅游网</h2>
+        <div class="index-content">
+            <div class="welcome-text">千年帝都，牡丹花城</div>
+            <p>洛阳，位于河南省西部，是中国四大古都之一，有着5000多年文明史、4000多年城市史、1500多年建都史。洛阳是华夏文明的发祥地之一，丝绸之路的东方起点，隋唐大运河的中心，历史上先后有十多个王朝在洛阳建都。</p>
+            <p>洛阳以"千年帝都，牡丹花城"闻名于世，拥有龙门石窟、白马寺、关林、洛阳博物馆等众多历史文化景点。每年四月的洛阳牡丹花会更是吸引了无数游客前来观赏。</p>
+            <p>这座城市不仅有着深厚的历史文化底蕴，还有着美丽的自然风光和丰富的美食文化。从龙门石窟的佛教艺术到洛阳水席的地方美食，从洛阳博物馆的珍贵文物到老城区的古街小巷，每一个角落都诉说着洛阳的故事。</p>
+        </div>
+    </div>
+
+    <!-- 景点介绍 -->
+    <div id="scenic" class="page">
+        <h2>洛阳著名景点</h2>
+        
+        <div class="scenic-item">
+            <img src="图片/微信图片_20251222132718_6_18.jpg" alt="龙门石窟">
+            <div>
+                <h3>龙门石窟</h3>
+                <p>龙门石窟是中国石刻艺术宝库之一，世界文化遗产，位于洛阳市南郊伊河两岸的龙门山与香山上。开凿于北魏孝文帝年间，之后历经东魏、西魏、北齐、隋、唐、五代、宋等朝代连续大规模营造达400余年之久，南北长达1公里，今存有窟龛2345个，造像10万余尊，碑刻题记2800余品。</p>
+            </div>
+        </div>
+        
+        <div class="scenic-item">
+            <img src="图片/微信图片_20251222133143_14_14.jpg" alt="白马寺">
+            <div>
+                <h3>白马寺</h3>
+                <p>白马寺创建于东汉永平十一年（公元68年），是中国第一古刹，世界著名伽蓝，是佛教传入中国后兴建的第一座官办寺院，有中国佛教的"祖庭"和"释源"之称，距今已有1900多年的历史。现存的遗址古迹为元、明、清时所留，寺内保存了大量元代夹纻干漆造像如三世佛、二天将、十八罗汉等，弥足珍贵。</p>
+            </div>
+        </div>
+        
+        <div class="scenic-item">
+            <img src="图片/100k050000000nlzr5E90_D_10000_1200.jpg" alt="洛阳博物馆">
+            <div>
+                <h3>洛阳博物馆</h3>
+                <p>洛阳博物馆创建于1958年，位于河南省洛阳市洛龙区，是一座集文物收藏、科学研究、陈列展览、社会教育与文化交流于一体的综合性博物馆。馆藏文物40多万余件，展出文物1.1万余件，馆藏量处于全国博物馆前列。其中尤以青铜器、唐三彩、瓷器最具特色。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 美食推荐 -->
+    <div id="food" class="page">
+        <h2>洛阳特色美食</h2>
+        <div class="food-list">
+            <div class="food-item">
+                <img src="图片/微信图片_20251222130244_1_18.jpg" alt="洛阳水席">
+                <h3>洛阳水席</h3>
+                <p>洛阳水席是河南洛阳一带特有的传统名宴，属于豫菜系。洛阳水席始于唐代，至今已有1000多年的历史，是中国迄今保留下来的历史最久远的名宴之一。</p>
+            </div>
+            
+            <div class="food-item">
+                <img src="图片/微信图片_20251222130247_4_18.jpg" alt="牡丹燕菜">
+                <h3>牡丹燕菜</h3>
+                <p>牡丹燕菜是洛阳水席中的第一道大菜，以白萝卜为主要原料，经过多道工序加工而成，形似燕窝，口感爽滑，是洛阳最具代表性的菜肴之一。</p>
+            </div>
+            
+            <div class="food-item">
+                <img src="图片/微信图片_20251222130246_3_18.jpg" alt="浆面条">
+                <h3>浆面条</h3>
+                <p>浆面条是洛阳的传统名吃，以绿豆浆发酵制作面浆，经特殊工艺制成的面条，口感酸爽独特，是洛阳人最喜爱的家常美食之一。</p>
+            </div>
+            
+            <div class="food-item">
+                <img src="图片/0209-hzuhxyp5375469.jpg" alt="不翻汤">
+                <h3>不翻汤</h3>
+                <p>不翻汤是洛阳的传统小吃，已有120多年历史。用绿豆粉制成薄饼，配以金针、粉丝、韭菜等食材，味道酸辣咸香，回味无穷。</p>
+            </div>
+            
+            <div class="food-item">
+                <img src="图片/微信图片_20251222140105_8_18.jpg" alt="洛阳锅贴">
+                <h3>洛阳锅贴</h3>
+                <p>洛阳锅贴是著名的传统小吃，外皮酥脆，内馅鲜美，制作讲究，是洛阳人早餐和夜宵的常见选择。</p>
+            </div>
+            
+            <div class="food-item">
+                <img src="图片/微信图片_20251222130245_2_18.jpg" alt="羊肉汤">
+                <h3>洛阳羊肉汤</h3>
+                <p>洛阳羊肉汤选用优质羊肉，经过长时间熬煮，汤色乳白，肉质鲜嫩，配以烧饼食用，是洛阳冬季最受欢迎的美食。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 文化历史 -->
+    <div id="culture" class="page">
+        <h2>洛阳文化历史</h2>
+        
+        <div class="culture-item">
+            <h3>千年帝都</h3>
+            <p>洛阳是中国四大古都之一，先后有夏、商、西周、东周、东汉、曹魏、西晋、北魏、隋、唐、后梁、后唐、后晋等十三个正统王朝在此建都，是中国建都最早、历时最长、朝代最多的城市。洛阳拥有5000多年文明史、4000多年城市史、1500多年建都史，是华夏文明的发祥地之一。</p>
+        </div>
+        
+        <div class="culture-item">
+            <h3>丝绸之路东方起点</h3>
+            <p>洛阳是丝绸之路的东方起点。东汉时期，班超出使西域，重新打通了断绝58年的丝绸之路，并将起点延伸至洛阳。隋唐时期，洛阳作为东都，成为丝绸之路的重要枢纽，促进了东西方经济文化交流。</p>
+        </div>
+        
+        <div class="culture-item">
+            <h3>河洛文化</h3>
+            <p>河洛文化是中华文化的源头之一，是指产生于河洛地区的区域性文化。河洛地区以洛阳盆地为中心，是中华民族的重要发祥地。河图洛书、儒家、道家、佛家、理学等中国主流文化思想都渊源于此。</p>
+        </div>
+        
+        <div class="culture-item">
+            <h3>牡丹文化</h3>
+            <p>洛阳牡丹始于隋，盛于唐，甲天下于宋，至今已有1500多年的栽培历史。洛阳牡丹花朵硕大，品种繁多，花色奇绝，有红、白、粉、黄、紫、蓝、绿、黑及复色9大色系，10种花型，1000多个品种。每年4月举办的洛阳牡丹花会已成为全国四大名会之一。</p>
+        </div>
+        
+        <div class="culture-item">
+            <h3>世界文化遗产</h3>
+            <p>洛阳拥有多项世界文化遗产：龙门石窟（2000年入选）、中国大运河（洛阳段，2014年入选）、丝绸之路（洛阳段，2014年入选）。这些文化遗产见证了洛阳悠久的历史和灿烂的文化。</p>
+        </div>
+    </div>
+
+    <!-- 住宿信息 -->
+    <div id="hotel" class="page">
+        <h2>洛阳住宿推荐</h2>
+        
+        <div class="hotel-item">
+            <img src="图片/000cWwhN.jpg" alt="洛阳大酒店">
+            <div class="hotel-info">
+                <h3>洛阳大酒店</h3>
+                <p><i>📍</i> 地址：洛阳市西工区中州中路345号</p>
+                <p><i>⭐</i> 星级：五星级</p>
+                <p><i>📞</i> 电话：0379-12345678</p>
+                <p>位于市中心，交通便利，设施齐全，是商务和旅游的理想选择。酒店拥有各类客房、中西餐厅、会议室和健身中心。</p>
+                <div class="price">¥680起/晚</div>
+            </div>
+        </div>
+        
+        <div class="hotel-item">
+            <img src="图片/1mc2s12000d360n816D79_R_600_400_R5_D.jpg" alt="龙门石窟景区客栈">
+            <div class="hotel-info">
+                <h3>龙门石窟景区客栈</h3>
+                <p><i>📍</i> 地址：洛阳市洛龙区龙门石窟景区内</p>
+                <p><i>⭐</i> 星级：特色客栈</p>
+                <p><i>📞</i> 电话：0379-87654321</p>
+                <p>位于龙门石窟景区内，环境幽静，装修典雅，融合了现代舒适与传统风格，是深度体验洛阳文化的好去处。</p>
+                <div class="price">¥380起/晚</div>
+            </div>
+        </div>
+        
+        <div class="hotel-item">
+            <img src="图片/nw_18wzSLoOHWU.jpg" alt="洛阳老城区民宿">
+            <div class="hotel-info">
+                <h3>洛阳老城区民宿</h3>
+                <p><i>📍</i> 地址：洛阳市老城区丽景门附近</p>
+                <p><i>⭐</i> 星级：精品民宿</p>
+                <p><i>📞</i> 电话：0379-23456789</p>
+                <p>位于洛阳老城区，步行可达丽景门、洛阳老街等景点。民宿保留了传统四合院的特色，让游客体验老洛阳的生活氛围。</p>
+                <div class="price">¥280起/晚</div>
+            </div>
+        </div>
+        
+        <div class="hotel-item">
+            <img src="图片/65FE7D2365EE4370B38A35A880672543.jpg" alt="洛阳新区商务酒店">
+            <div class="hotel-info">
+                <h3>洛阳新区商务酒店</h3>
+                <p><i>📍</i> 地址：洛阳市洛龙区开元大道88号</p>
+                <p><i>⭐</i> 星级：四星级</p>
+                <p><i>📞</i> 电话：0379-34567890</p>
+                <p>位于洛阳新区，靠近市政府和会展中心，设施现代，服务周到，适合商务人士和家庭游客。</p>
+                <div class="price">¥480起/晚</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 意见反馈 -->
+    <div id="feedback" class="page">
+        <h2>意见反馈</h2>
+        
+        <div class="success-message" id="successMessage">
+            <h3>感谢您的反馈！</h3>
+            <p>我们已经收到您的宝贵意见，将尽快处理并改进我们的服务。</p>
+            <p>您的反馈对我们非常重要，感谢您对洛阳旅游网的支持！</p>
+        </div>
+        
+        <div class="feedback-form">
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label for="name">姓名 *</label>
+                    <input type="text" id="name" name="name" required placeholder="请输入您的姓名">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">电子邮箱 *</label>
+                    <input type="email" id="email" name="email" required placeholder="请输入您的电子邮箱">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">联系电话</label>
+                    <input type="tel" id="phone" name="phone" placeholder="请输入您的联系电话">
+                </div>
+                
+                <div class="form-group">
+                    <label for="visitTime">您计划或已经访问洛阳的时间</label>
+                    <select id="visitTime" name="visitTime">
+                        <option value="">请选择访问时间</option>
+                        <option value="1-3月">1-3月</option>
+                        <option value="4月（牡丹花会期间）">4月（牡丹花会期间）</option>
+                        <option value="5-6月">5-6月</option>
+                        <option value="7-8月">7-8月</option>
+                        <option value="9-10月">9-10月</option>
+                        <option value="11-12月">11-12月</option>
+                        <option value="尚未计划">尚未计划</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>您对洛阳旅游的整体满意度</label>
+                    <div class="rating-group">
+                        <label class="rating-option">
+                            <input type="radio" name="satisfaction" value="非常满意">
+                            <span>非常满意</span>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="satisfaction" value="满意">
+                            <span>满意</span>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="satisfaction" value="一般">
+                            <span>一般</span>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="satisfaction" value="不满意">
+                            <span>不满意</span>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="satisfaction" value="非常不满意">
+                            <span>非常不满意</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>您最感兴趣的洛阳旅游方面（可多选）</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="interests" value="历史文化景点">
+                            <span>历史文化景点</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="interests" value="自然风光">
+                            <span>自然风光</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="interests" value="美食体验">
+                            <span>美食体验</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="interests" value="民俗文化">
+                            <span>民俗文化</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="interests" value="节庆活动">
+                            <span>节庆活动</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="interests" value="购物体验">
+                            <span>购物体验</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">您的宝贵意见和建议 *</label>
+                    <textarea id="message" name="message" required placeholder="请详细描述您的意见、建议或遇到的问题..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contactMethod">您希望我们通过什么方式联系您？</label>
+                    <select id="contactMethod" name="contactMethod">
+                        <option value="">请选择联系方式</option>
+                        <option value="email">电子邮箱</option>
+                        <option value="phone">电话</option>
+                        <option value="both">都可以</option>
+                        <option value="none">不需要联系</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="submit-btn">提交反馈</button>
+                
+                <div class="form-notice">
+                    <p>* 为必填项，我们将保护您的个人信息安全</p>
+                    <p>提交反馈后，我们会在3个工作日内处理您的意见</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 返回顶部按钮 -->
+    <div class="back-to-top" id="backToTop">↑</div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>1#421  第六组网页设计期末作业</p>
+        <p>地址：河南省洛阳市  </p>
+        <p></p>
+    </footer>
+
+    <script>
+        // 页面切换功能
+        function showPage(pageId) {
+            // 隐藏所有页面
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // 显示选中的页面
+            document.getElementById(pageId).classList.add('active');
+            
+            // 滚动到页面顶部
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+            
+            // 重置反馈表单（如果切换到反馈页面）
+            if (pageId === 'feedback') {
+                resetFeedbackForm();
+            }
+        }
+        
+        // 轮播图功能
+        let currentSlide = 0;
+        const totalSlides = 3;
+        const slideInterval = 5000; // 5秒切换一次
+        
+        function changeSlide(slideIndex) {
+            currentSlide = slideIndex;
+            updateSlide();
+            updateIndicators();
+        }
+        
+        function updateSlide() {
+            const slideElement = document.getElementById('bannerSlide');
+            const translateX = -currentSlide * 33.333;
+            slideElement.style.transform = `translateX(${translateX}%)`;
+        }
+        
+        function updateIndicators() {
+            const indicators = document.querySelectorAll('.indicator');
+            indicators.forEach((indicator, index) => {
+                if (index === currentSlide) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlide();
+            updateIndicators();
+        }
+        
+        // 自动轮播
+        let slideTimer = setInterval(nextSlide, slideInterval);
+        
+        // 鼠标悬停时暂停轮播
+        const bannerBox = document.querySelector('.banner-box');
+        bannerBox.addEventListener('mouseenter', () => {
+            clearInterval(slideTimer);
+        });
+        
+        bannerBox.addEventListener('mouseleave', () => {
+            slideTimer = setInterval(nextSlide, slideInterval);
+        });
+        
+        // 返回顶部功能
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+        
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 意见反馈表单处理
+        const feedbackForm = document.getElementById('feedbackForm');
+        const successMessage = document.getElementById('successMessage');
+        
+        function resetFeedbackForm() {
+            feedbackForm.reset();
+            successMessage.classList.remove('show');
+        }
+        
+        feedbackForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 获取表单数据（这里只是模拟提交）
+            const formData = new FormData(feedbackForm);
+            const formObject = {};
+            formData.forEach((value, key) => {
+                if (formObject[key]) {
+                    if (Array.isArray(formObject[key])) {
+                        formObject[key].push(value);
+                    } else {
+                        formObject[key] = [formObject[key], value];
+                    }
+                } else {
+                    formObject[key] = value;
+                }
+            });
+            
+            // 在实际应用中，这里应该发送数据到服务器
+            // fetch('/api/feedback', {
+            //     method: 'POST',
+            //     body: JSON.stringify(formObject),
+            //     headers: {
+            //         'Content-Type': 'application/json'
+            //     }
+            // })
+            
+            console.log('反馈数据:', formObject);
+            
+            // 显示成功消息
+            successMessage.classList.add('show');
+            
+            // 滚动到成功消息
+            successMessage.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+            
+            // 3秒后重置表单
+            setTimeout(() => {
+                feedbackForm.reset();
+            }, 3000);
+        });
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            updateIndicators();
+            
+            // 为导航链接添加激活状态
+            const navLinks = document.querySelectorAll('.nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinks.forEach(l => {
+                        l.style.fontWeight = 'normal';
+                        l.style.backgroundColor = 'transparent';
+                    });
+                    this.style.fontWeight = 'bold';
+                    this.style.backgroundColor = 'rgba(255,255,255,0.2)';
+                });
+            });
+            
+            // 设置首页导航链接为激活状态
+            navLinks[0].style.fontWeight = 'bold';
+            navLinks[0].style.backgroundColor = 'rgba(255,255,255,0.2)';
+            
+            // 为表单元素添加交互效果
+            const formInputs = document.querySelectorAll('input, select, textarea');
+            formInputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.style.transform = 'translateY(-2px)';
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.parentElement.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
